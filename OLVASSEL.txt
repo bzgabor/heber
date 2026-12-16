@@ -1,0 +1,36 @@
+Héber 8 hét alatt – webes változat
+
+FÁJLOK
+  index.html                    az alkalmazás
+  hangok.mp3                    a kiejtések
+  Heber_8_het_munkalapok.pdf    nyomtatható munkalapok (A4)
+  config.js                     a Supabase-beállítások (ezt kell kitölteni)
+  supabase.js                   a Supabase böngészős könyvtára (ne módosítsd)
+  supabase.sql                  az adatbázistábla létrehozása
+
+BEÁLLÍTÁS SUPABASE-ZEL (egyszer kell megcsinálni)
+1. Supabase → SQL Editor: másold be a supabase.sql tartalmát, és futtasd le.
+2. Supabase → Settings → API: másold ki a Project URL-t és az anon (publishable)
+   kulcsot, és írd be őket a config.js-be. A service_role kulcsot ne használd.
+3. Töltsd fel a mappa összes fájlját a webtárhelyre (pl. Netlify).
+4. Supabase → Authentication → URL Configuration: a Site URL legyen az oldal
+   webcíme (pl. https://heber.netlify.app), és ugyanezt add hozzá a Redirect URLs
+   listához is. Így a megerősítő e-mail linkje az alkalmazásra visz vissza.
+5. Az alkalmazásban a Belépés menüben hozd létre a fiókot (e-mail + jelszó),
+   erősítsd meg az e-mailben kapott linkkel, majd lépj be. Ezt minden eszközön,
+   ahol a gyerek gyakorol, egyszer meg kell tenni; utána belépve marad.
+
+HOGYAN MŰKÖDIK A MENTÉS
+- Egy fiók egy gyerek eredményeit tárolja (kártyaeredmények, kipipált napok,
+  gyakorlókörök). Minden változás pár másodpercen belül a fiókba mentődik.
+- Internet nélkül is lehet gyakorolni: az eredmények helyben megmaradnak,
+  és a következő mentéskor felkerülnek.
+- Belépéskor az eszközön addig gyűjtött eredmények is átkerülnek a fiókba.
+- Kijelentkezéskor az eszközről törlődnek, a fiókban megmaradnak.
+- Ha a config.js üres, az alkalmazás fiók nélkül, csak helyben ment.
+
+LICENC- ÉS FORRÁSMEGJEGYZÉS
+Héber betűtípusok: Culmus projekt (Frank Ruehl CLM, Ktav Yad CLM; GNU GPL v2,
+betűtípus-beágyazási kivétellel); az írott betűtípust kiegészítettük a
+magánhangzójelekkel. Felület: Rubik (Google Fonts). Hangok: eSpeak NG + MBROLA hb2.
+Supabase JS: MIT licenc.
